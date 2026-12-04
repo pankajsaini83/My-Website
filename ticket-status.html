@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Status â€” CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="status">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link active">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container" style="max-width:760px;">
+        <div class="page-header">
+          <h1>Check Ticket Status</h1>
+          <p>Search by your Booking ID (e.g., <span class="mono">CV-1234ABC</span>).</p>
+        </div>
+
+        <form id="statusSearchForm" class="card-panel" style="display:flex; gap:12px; flex-wrap:wrap;">
+          <input type="text" id="statusBookingIdInput" class="form-control" style="flex:1; min-width:220px;" placeholder="Enter Booking ID..." />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div id="statusResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ LocalStorage &amp; SessionStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

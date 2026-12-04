@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City, Cinema, Date &amp; Seat Selection — CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="seats" class="booking-bg-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>🎬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link active">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container">
+        <div class="movie-banner" id="seatPageMovieBanner"></div>
+
+        <div class="alert-info">
+          <strong>Local Demo Data:</strong> Cities, cinemas, showtimes, and seat availability are simulated locally (no external API).
+        </div>
+
+        <div class="two-col-layout">
+          <div>
+            <div class="card-panel">
+              <h3>1. Select City, Cinema, Date &amp; Showtime</h3>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="citySelect">City</label>
+                  <select id="citySelect" class="form-control"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cinemaSelect">Cinema</label>
+                  <select id="cinemaSelect" class="form-control"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="movieDateInput">Date (Today to +30 Days)</label>
+                  <input type="date" id="movieDateInput" class="form-control" />
+                </div>
+              </div>
+
+              <div class="weekday-pill" id="weekdayDisplay" style="display:inline-block; margin-bottom:14px;">—</div>
+              <div class="showtime-grid" id="showtimeSelectionGrid"></div>
+            </div>
+
+            <div class="card-panel">
+              <h3>2. Select Seats (Different Prices by Row)</h3>
+              <div class="seat-tier-note">
+                <span class="tier-chip">Row A: ₹250</span>
+                <span class="tier-chip">Row B: ₹220</span>
+                <span class="tier-chip">Row C: ₹180</span>
+                <span class="tier-chip">Row D: ₹150</span>
+                <span class="tier-chip">Row E: ₹120</span>
+              </div>
+
+              <div class="seat-legend">
+                <div class="legend-item"><span class="seat-dot available"></span> Available</div>
+                <div class="legend-item"><span class="seat-dot selected"></span> Selected</div>
+                <div class="legend-item"><span class="seat-dot booked"></span> Booked</div>
+              </div>
+
+              <div class="screen-indicator">SCREEN THIS WAY</div>
+              <div class="seat-map" id="seatMapGrid"></div>
+              <div class="seat-price-toast" id="seatPriceToast">Click any available seat to see its price</div>
+            </div>
+          </div>
+
+          <aside class="summary-card">
+            <h3 style="margin-bottom:14px;">Selection Summary</h3>
+            <div class="summary-list" id="seatSummaryList"></div>
+            <div class="alert-error hidden" id="seatsError"></div>
+            <button type="button" class="btn btn-primary btn-full" id="proceedSummaryBtn">
+              Proceed to Booking Summary →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> — Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo • LocalStorage</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup â€” CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="signup" class="auth-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <span class="hero-tag">DEMO REGISTRATION</span>
+        <h1>Create <span class="accent-cyan">Cine</span><span class="accent-pink">Verse</span> Account</h1>
+        <p>Frontend demo only â€” do not enter real passwords or sensitive personal information.</p>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label for="signupName">Full Name *</label>
+          <input type="text" id="signupName" class="form-control" placeholder="e.g., Aarav Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="signupMobile">Mobile Number (10 digits) *</label>
+          <input type="tel" id="signupMobile" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address (Optional)</label>
+          <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" class="form-control" placeholder="Min 6 characters" required />
+            <button type="button" id="toggleSignupPw" class="toggle-pw-btn">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Re-enter password" required />
+        </div>
+
+        <div id="signupError" class="alert-error hidden"></div>
+        <div id="signupSuccess" class="alert-info hidden">Registration successful! Redirecting to Login...</div>
+
+        <button type="submit" class="btn btn-primary btn-full">Register Demo Account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already registered? <a href="login.html" class="auth-link">Login here</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+

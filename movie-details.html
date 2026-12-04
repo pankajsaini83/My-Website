@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Details â€” CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="details">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link active">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="details-hero">
+      <div class="container">
+        <a href="movies.html" class="btn btn-ghost btn-sm" style="margin-bottom:20px;">â† Back to Movies</a>
+
+        <div class="details-grid">
+          <img id="detailsPoster" src="assets/images/posters/poster-fallback.svg" alt="Movie Poster" class="details-poster" />
+
+          <div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <span id="detailsStatus" class="rating-badge">â€”</span>
+              <span id="detailsLanguage" class="lang-badge">â€”</span>
+            </div>
+            <h1 id="detailsTitle" style="font-size:clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom:12px;">â€”</h1>
+            <p id="detailsDesc" style="color:var(--text-secondary); font-size:1.02rem; max-width:680px; margin-bottom:20px;">â€”</p>
+
+            <div class="ticket-grid" style="max-width:520px; margin-bottom:24px;">
+              <div class="ticket-field"><span class="label">Genre</span><span class="value" id="detailsGenre">â€”</span></div>
+              <div class="ticket-field"><span class="label">Duration</span><span class="value" id="detailsDuration">â€”</span></div>
+              <div class="ticket-field"><span class="label">Release Date</span><span class="value" id="detailsRelease">â€”</span></div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" id="detailsBookBtn" class="btn btn-primary">Book Tickets â†’</button>
+              <a href="#" id="detailsTrailerLink" target="_blank" rel="noopener noreferrer" class="btn btn-secondary hidden">â–¶ Watch Trailer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="card-panel">
+          <h2>Cast</h2>
+          <div id="detailsCastGrid" class="cast-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ LocalStorage &amp; SessionStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

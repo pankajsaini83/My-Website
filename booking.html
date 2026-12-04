@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Cinema, Date &amp; Showtime â€” CineVerse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="booking">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link active">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <a href="profile.html" class="nav-link">My Profile</a>
+        <a href="login.html" id="navAuthAction" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container">
+        <div class="stepper">
+          <span class="step-item done">1. Movie</span>
+          <span class="step-item active">2. Cinema, Date &amp; Time</span>
+          <span class="step-item">3. Seat Selection</span>
+          <span class="step-item">4. Payment</span>
+          <span class="step-item">5. Digital Ticket</span>
+        </div>
+
+        <div class="movie-banner" id="bookingMovieBanner"></div>
+
+        <div class="two-col-layout">
+          <div>
+            <div class="card-panel">
+              <h3>1. Select Cinema</h3>
+              <div class="cinema-grid" id="cinemaSelectionGrid"></div>
+            </div>
+
+            <div class="card-panel">
+              <h3>2. Select Movie Date (Today to +30 Days)</h3>
+              <div class="date-picker-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="movieDateInput">Choose Date</label>
+                  <input type="date" id="movieDateInput" class="form-control" />
+                </div>
+                <div class="weekday-pill" id="weekdayDisplay">â€”</div>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h3>3. Select Showtime</h3>
+              <div class="showtime-grid" id="showtimeSelectionGrid"></div>
+            </div>
+          </div>
+
+          <aside class="summary-card">
+            <h3 style="margin-bottom:14px;">Selection Summary</h3>
+            <div class="summary-list" id="bookingInfoPreview"></div>
+            <div class="alert-error hidden" id="bookingPageError"></div>
+            <button type="button" class="btn btn-primary btn-full" id="proceedToSeatsBtn">
+              Proceed to Seat Selection â†’
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ Data saved in Browser LocalStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

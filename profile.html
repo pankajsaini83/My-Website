@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — CineVerse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="profile">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>🎬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <a href="profile.html" class="nav-link active">My Profile</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <a href="login.html" id="navAuthAction" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container" style="max-width:780px;">
+        <div class="page-header">
+          <h1>My Profile</h1>
+          <p>Demo session profile stored in SessionStorage.</p>
+        </div>
+
+        <div id="profileGuestState" class="empty-state hidden">
+          <h3>You are not logged in</h3>
+          <p style="color:var(--text-secondary); margin:8px 0 18px;">Sign in with a demo account to view your profile details.</p>
+          <div style="display:flex; justify-content:center; gap:12px;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-secondary">Create Account</a>
+          </div>
+        </div>
+
+        <div id="profileContent" class="card-panel hidden">
+          <div class="profile-grid" style="margin-bottom:20px;">
+            <div class="ticket-field"><span class="label">Full Name</span><span class="value" id="pName">—</span></div>
+            <div class="ticket-field"><span class="label">Email Address</span><span class="value accent-cyan" id="pEmail">—</span></div>
+            <div class="ticket-field"><span class="label">Mobile Number</span><span class="value" id="pMobile">—</span></div>
+            <div class="ticket-field"><span class="label">Gender</span><span class="value" id="pGender">—</span></div>
+            <div class="ticket-field"><span class="label">Date of Birth</span><span class="value" id="pDob">—</span></div>
+            <div class="ticket-field"><span class="label">Total Bookings</span><span class="value accent-pink" id="pBookingCount">0</span></div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="booking-history.html" class="btn btn-secondary">View My Bookings</a>
+            <button type="button" id="profileLogoutBtn" class="btn btn-danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> — Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo • Data saved in Browser LocalStorage</span>
+    </div>
+  </footer>
+</body>
+</html>

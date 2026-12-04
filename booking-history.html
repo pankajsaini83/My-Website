@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking History â€” CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="history">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link active">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container">
+        <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1>Booking History</h1>
+            <p>All demo bookings saved in browser LocalStorage.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <a href="movies.html" class="btn btn-ghost btn-sm">Book Movie</a>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="clearAllBookingsBtn">Clear History</button>
+          </div>
+        </div>
+
+        <div class="history-grid" id="historyGrid"></div>
+
+        <div class="empty-state hidden" id="emptyHistory">
+          <h3>No Bookings Yet</h3>
+          <p style="color:var(--text-secondary); margin:8px 0 16px;">You haven't booked any demo tickets yet.</p>
+          <a href="movies.html" class="btn btn-primary">Explore Movies</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ LocalStorage &amp; SessionStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

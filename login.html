@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Login (Demo) — CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="login" class="auth-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>🎬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="hero-tag">DEMO AUTHENTICATION</span>
+        <h1>Login to <span class="accent-cyan">Cine</span><span class="accent-pink">Verse</span></h1>
+        <p>Demo phone login for project demonstration — not secure production authentication.</p>
+      </div>
+
+      <div class="demo-creds-box">
+        <strong>Demo Login:</strong> Phone: <span class="mono">9876543210</span> • Password: <span class="mono">demo1234</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginPhone">Phone Number (10 digits)</label>
+          <input type="tel" id="loginPhone" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Demo Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter demo password" required />
+            <button type="button" id="toggleLoginPw" class="toggle-pw-btn">Show</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Login (Demo)</button>
+      </form>
+
+      <div class="auth-footer">
+        New user? <a href="signup.html" class="auth-link">Create Demo Account</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — CineVerse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="account">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>🎬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container" style="max-width:780px;">
+        <div class="page-header">
+          <h1>My Account</h1>
+          <p>Your registered demo account details and booking count.</p>
+        </div>
+
+        <div id="accountGuestState" class="empty-state hidden">
+          <h3>You are not logged in</h3>
+          <p style="color:var(--text-secondary); margin:8px 0 18px;">Log in with your registered mobile number to view your account and booking history.</p>
+          <div style="display:flex; justify-content:center; gap:12px;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-secondary">Signup</a>
+          </div>
+        </div>
+
+        <div id="accountContent" class="card-panel hidden">
+          <div class="ticket-grid" style="margin-bottom:22px;">
+            <div class="ticket-field"><span class="label">Account ID</span><span class="value mono accent-cyan" id="accId">—</span></div>
+            <div class="ticket-field"><span class="label">Full Name</span><span class="value" id="accName">—</span></div>
+            <div class="ticket-field"><span class="label">Mobile Number</span><span class="value accent-pink" id="accPhone">—</span></div>
+            <div class="ticket-field"><span class="label">Email</span><span class="value" id="accEmail">—</span></div>
+            <div class="ticket-field"><span class="label">My Bookings</span><span class="value" id="accBookingCount">0</span></div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="booking-history.html" class="btn btn-secondary">My Booking History</a>
+            <button type="button" id="accountLogoutBtn" class="btn btn-danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> — Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo • LocalStorage &amp; SessionStorage</span>
+    </div>
+  </footer>
+</body>
+</html>

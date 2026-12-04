@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard (Demo) â€” CineVerse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="admin">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <a href="admin.html" class="nav-link active">Admin</a>
+        <a href="profile.html" class="nav-link">My Profile</a>
+        <a href="login.html" id="navAuthAction" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <h1>Admin Dashboard <span class="rating-badge" style="vertical-align:middle; margin-left:8px;">DEMO DATA</span></h1>
+          <p>Frontend-only LocalStorage management console for CineVerse project demonstration.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Movies</div>
+            <div class="kpi-value accent-cyan" id="adminTotalMovies">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Bookings</div>
+            <div class="kpi-value" id="adminTotalBookings">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Tickets Sold</div>
+            <div class="kpi-value accent-gold" id="adminTotalTickets">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sample Revenue (Demo)</div>
+            <div class="kpi-value accent-pink" id="adminRevenue">â‚¹0</div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Movie Management â€” Add Demo 2026 Movie</h3>
+          <form id="adminAddMovieForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:20px;">
+            <input type="text" id="adminMovieTitle" class="form-control" placeholder="Movie Title" required />
+            <select id="adminMovieGenre" class="form-control">
+              <option value="Action">Action</option>
+              <option value="Romance">Romance</option>
+              <option value="Drama">Drama</option>
+            </select>
+            <select id="adminMovieLanguage" class="form-control">
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+            </select>
+            <input type="text" id="adminMovieRating" class="form-control" placeholder="Rating (e.g. 8.6)" />
+            <input type="text" id="adminMovieDesc" class="form-control" placeholder="Short description" />
+            <button type="submit" class="btn btn-primary">Add Movie</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Movie Title</th>
+                  <th>Genre</th>
+                  <th>Language</th>
+                  <th>Rating</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminMovieTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Booking Records (Demo LocalStorage)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Movie</th>
+                  <th>Cinema</th>
+                  <th>Date &amp; Time</th>
+                  <th>Seats</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ Data saved in Browser LocalStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

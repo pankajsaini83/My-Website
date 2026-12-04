@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Payment â€” CineVerse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="payment">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="movies.html" class="nav-link active">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <a href="profile.html" class="nav-link">My Profile</a>
+        <a href="login.html" id="navAuthAction" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-section">
+      <div class="container">
+        <div class="stepper">
+          <span class="step-item done">1. Movie</span>
+          <span class="step-item done">2. Cinema, Date &amp; Time</span>
+          <span class="step-item done">3. Seat Selection</span>
+          <span class="step-item active">4. Payment</span>
+          <span class="step-item">5. Digital Ticket</span>
+        </div>
+
+        <div id="paymentFormSection" class="two-col-layout">
+          <div class="card-panel">
+            <h2>Simulated Payment</h2>
+            <div class="alert-info">
+              <strong>Demo Notice:</strong> This payment page is 100% simulated for project demonstration. No real money is charged or transferred.
+            </div>
+
+            <div class="payment-methods">
+              <button type="button" class="payment-option selected" data-method="UPI">
+                <strong>UPI Demo</strong>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">GPay / PhonePe / Paytm</div>
+              </button>
+              <button type="button" class="payment-option" data-method="Card">
+                <strong>Card Demo</strong>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">Debit / Credit Card</div>
+              </button>
+              <button type="button" class="payment-option" data-method="Cash">
+                <strong>Cash / Counter</strong>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">Pay at Box Office</div>
+              </button>
+            </div>
+
+            <div id="upiFields">
+              <div class="form-group">
+                <label for="upiIdInput">Demo UPI ID</label>
+                <input type="text" id="upiIdInput" class="form-control" value="demo@cineverse" placeholder="e.g., name@upi" />
+              </div>
+            </div>
+
+            <div id="cardFields" class="hidden">
+              <div class="form-group">
+                <label for="cardNumberInput">Demo Card Number</label>
+                <input type="text" id="cardNumberInput" class="form-control" placeholder="4111 1111 1111 1111" maxlength="19" />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div class="form-group">
+                  <label for="cardExpiryInput">Expiry (MM/YY)</label>
+                  <input type="text" id="cardExpiryInput" class="form-control" placeholder="12/29" maxlength="5" />
+                </div>
+                <div class="form-group">
+                  <label for="cardCvvInput">CVV</label>
+                  <input type="password" id="cardCvvInput" class="form-control" placeholder="123" maxlength="3" />
+                </div>
+              </div>
+            </div>
+
+            <div id="cashFields" class="hidden">
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:14px;">
+                Reserve your seats now and pay in cash at the cinema box office counter 15 minutes before showtime.
+              </p>
+            </div>
+
+            <div class="alert-error hidden" id="paymentError"></div>
+
+            <button type="button" class="btn btn-primary btn-full" id="completePaymentBtn">
+              Complete Simulated Payment
+            </button>
+          </div>
+
+          <aside class="summary-card">
+            <h3 style="margin-bottom:14px;">Order Summary</h3>
+            <div class="summary-list" id="paymentSummary"></div>
+            <a href="seats.html" class="btn btn-ghost btn-full">â† Back to Seat Selection</a>
+          </aside>
+        </div>
+
+        <div id="paymentSuccessSection" class="card-panel payment-success-box hidden">
+          <div class="success-badge">âœ“</div>
+          <h2>Payment Successful (Simulated)!</h2>
+          <p style="color:var(--text-secondary); margin: 8px 0 18px;">
+            Your demo booking has been confirmed. Booking ID: <strong class="mono accent-cyan" id="successBookingId">â€”</strong>
+          </p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <a href="ticket.html" id="viewDigitalTicketLink" class="btn btn-primary">View Digital Ticket &amp; QR</a>
+            <a href="booking-history.html" class="btn btn-secondary">Go to My Bookings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ Data saved in Browser LocalStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+

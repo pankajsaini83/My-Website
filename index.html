@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVerse â€” Online Movie Ticket Booking</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span>ðŸŽ¬</span>
+        <span>Cine<span class="accent-cyan">Verse</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu">â˜°</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking-history.html" class="nav-link">My Bookings <span class="nav-badge" id="navBookingBadge">0</span></a>
+        <a href="ticket-status.html" class="nav-link">Ticket Status</a>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-tag">2026 CINEMA LINEUP â€¢ DEMO BOOKING PLATFORM</span>
+          <h1>Experience Cinema Like Never Before on <span class="gradient-text">CineVerse</span></h1>
+          <p class="hero-subtitle">
+            Browse 2026 blockbusters and weekly picks, choose your cinema, pick your seats, and download your QR e-ticket.
+          </p>
+
+          <form id="homeSearchForm" style="display:flex; gap:10px; max-width:520px; margin-bottom:20px; flex-wrap:wrap;">
+            <input type="search" id="movieSearchInput" class="form-control" style="flex:1; min-width:220px;" placeholder="Search movies by title, genre, or language..." />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="filter-pills">
+            <a href="movies.html?category=All" class="pill active">All Movies</a>
+            <a href="movies.html?category=Action" class="pill">Action</a>
+            <a href="movies.html?category=Romance" class="pill">Romance</a>
+            <a href="movies.html?category=Drama" class="pill">Drama</a>
+            <a href="movies.html?category=Thriller" class="pill">Thriller</a>
+            <a href="movies.html?category=Comedy" class="pill">Comedy</a>
+            <a href="movies.html?category=Hindi" class="pill">Hindi</a>
+            <a href="movies.html?category=English" class="pill">English</a>
+          </div>
+        </div>
+        <div class="hero-spotlight" id="heroSpotlight"></div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-title-row">
+          <div>
+            <h2>Trending Movies (Popular 2026)</h2>
+            <p style="color:var(--text-secondary);">Most anticipated 2026 releases</p>
+          </div>
+          <a href="movies.html" class="btn btn-ghost btn-sm">View All 20 Movies â†’</a>
+        </div>
+        <div class="movie-grid" id="trendingMoviesGrid" style="margin-bottom:48px;"></div>
+
+        <div class="section-title-row">
+          <div>
+            <h2>Now Showing (Weekly Movie Picks)</h2>
+            <p style="color:var(--text-secondary);">Current weekly cinema selections</p>
+          </div>
+        </div>
+        <div class="movie-grid" id="nowShowingGrid" style="margin-bottom:48px;"></div>
+
+        <div class="section-title-row">
+          <div>
+            <h2>Upcoming Movies</h2>
+            <p style="color:var(--text-secondary);">Reserve demo tickets for upcoming blockbusters</p>
+          </div>
+        </div>
+        <div class="movie-grid" id="upcomingMoviesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CineVerse</strong> â€” Online Movie Ticket Booking Management System</span>
+      <span>Frontend-only Demo â€¢ LocalStorage &amp; SessionStorage</span>
+    </div>
+  </footer>
+</body>
+</html>
+
